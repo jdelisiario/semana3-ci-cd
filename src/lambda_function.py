@@ -2,13 +2,16 @@ import json
 import boto3
 from decimal import Decimal
 import logging
+import os
+
+TABLE_NAME = os.environ.get('TABLE_NAME', 'usuarios')
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 #cliente DynamoDB
 dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
-table = dynamodb.Table('usuarios')
+table = dynamodb.Table(TABLE_NAME)
 
 #Helper para serializa Decimal
 class DecimalEncoder(json.JSONEncoder):
